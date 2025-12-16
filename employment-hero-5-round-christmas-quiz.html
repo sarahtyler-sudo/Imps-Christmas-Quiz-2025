@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>🎄 Employment Hero Christmas Quiz – 5 Rounds 🎄</title>
+<style>
+body{margin:0;padding:24px;font-family:system-ui,Segoe UI,Roboto,Arial;color:#fff;
+background:linear-gradient(135deg,#6f2dbd,#5b20a6);text-align:center;}
+.wrap{max-width:1000px;margin:0 auto;}
+.card{background:rgba(0,0,0,.35);border-radius:20px;padding:20px;margin:16px auto;}
+button{background:#ffeb3b;color:#000;border:none;border-radius:14px;
+padding:10px 16px;margin:6px;font-size:16px;font-weight:700;cursor:pointer;}
+button:hover{background:#fff176;}
+.answers button{display:block;width:100%;max-width:600px;margin:8px auto;}
+.hidden{display:none;}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;
+background:rgba(255,255,255,.18);margin:4px;}
+h1,h2{margin:8px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🎄 Employment Hero Christmas Quiz 🎅</h1>
+<p class="pill">5 Rounds • 50 Questions • Multiplayer</p>
+
+<div id="roundCard" class="card">
+<h2 id="roundTitle"></h2>
+<p id="question"></p>
+<div id="answers" class="answers"></div>
+<p id="progress"></p>
+</div>
+
+<div id="endCard" class="card hidden">
+<h2>🎉 Quiz Complete!</h2>
+<p id="finalScore"></p>
+<button onclick="location.reload()">🔄 Play again</button>
+</div>
+</div>
+
+<script>
+const rounds = [
+{
+ name:"🎬 Christmas Movies",
+ questions:[
+ ["Which movie features Buddy the Elf?",["Elf","Home Alone","Grinch","Polar Express"],0],
+ ["Who gets left home alone in Home Alone?",["Kevin","Alex","Sam","Tom"],0],
+ ["What year was Love Actually released?",["2003","1998","2010","1995"],0],
+ ["Which is NOT a Christmas movie?",["Die Hard","Titanic","Elf","Home Alone"],1],
+ ["Who voices Polar Express conductor?",["Tom Hanks","Will Ferrell","Jim Carrey","Ben Stiller"],0],
+ ["Which movie stars the Grinch?",["Jim Carrey","Adam Sandler","Will Smith","Eddie Murphy"],0],
+ ["Where does Miracle on 34th Street take place?",["New York","London","Paris","Chicago"],0],
+ ["Which movie features a Christmas vacation gone wrong?",["National Lampoon","Elf","Scrooged","Gremlins"],0],
+ ["What toy causes chaos in Jingle All The Way?",["Turbo Man","Buzz Lightyear","Action Man","Batman"],0],
+ ["Which animated film features Jack Skellington?",["Nightmare Before Christmas","Corpse Bride","Frozen","Coco"],0]
+ ]
+},
+{
+ name:"🎵 Christmas Music",
+ questions:[
+ ["Who sang All I Want for Christmas Is You?",["Mariah Carey","Ariana Grande","Whitney Houston","Beyoncé"],0],
+ ["Which song begins 'Last Christmas I gave you my heart'?",["Last Christmas","White Christmas","Jingle Bell Rock","Mistletoe"],0],
+ ["Which band sang Do They Know It’s Christmas?",["Band Aid","U2","Queen","Coldplay"],0],
+ ["What song features bells?",["Jingle Bells","Silent Night","Holy Night","Snowfall"],0],
+ ["Who sang Rockin’ Around the Christmas Tree?",["Brenda Lee","Madonna","Taylor Swift","Adele"],0],
+ ["Which song mentions a red-nosed reindeer?",["Rudolph","Frosty","Santa Baby","Noel"],0],
+ ["Who sang Merry Christmas Everyone?",["Shakin’ Stevens","Elton John","Wham!","Slade"],0],
+ ["Which song starts 'It’s the most wonderful time of the year'?",["Most Wonderful Time","Winter Song","Celebrate","Happy Xmas"],0],
+ ["Which song includes 'war is over'?",["Happy Xmas","White Christmas","Noel","Believe"],0],
+ ["Who sang Underneath the Tree?",["Kelly Clarkson","Pink","Ariana Grande","Sia"],0]
+ ]
+},
+{
+ name:"🎄 Christmas Traditions",
+ questions:[
+ ["Which country started Christmas trees?",["Germany","UK","USA","France"],0],
+ ["What date is Christmas?",["Dec 25","Dec 24","Jan 1","Dec 31"],0],
+ ["Who delivers gifts in the UK?",["Santa","Father Christmas","Elf","Reindeer"],1],
+ ["What plant is kissed under?",["Mistletoe","Holly","Ivy","Pine"],0],
+ ["What do people hang on fireplaces?",["Stockings","Hats","Lights","Bells"],0],
+ ["Which colour is most associated with Christmas?",["Red","Blue","Black","Pink"],0],
+ ["Which tradition involves candles?",["Advent","Easter","Halloween","Valentine"],0],
+ ["What do carolers sing?",["Carols","Hymns","Pop","Jazz"],0],
+ ["How many days of Christmas are there?",["12","10","7","25"],0],
+ ["What does Santa say?",["Ho Ho Ho","Hey Hey","Yo Yo","Ha Ha"],0]
+ ]
+},
+{
+ name:"🍗 Christmas Food",
+ questions:[
+ ["What meat is traditional at Christmas?",["Turkey","Beef","Chicken","Lamb"],0],
+ ["What dessert is rolled?",["Yule log","Cake","Pie","Pudding"],0],
+ ["What drink is egg-based?",["Eggnog","Punch","Wine","Beer"],0],
+ ["What sweet is candy cane?",["Peppermint","Strawberry","Cherry","Lime"],0],
+ ["What pie is festive?",["Mince pie","Apple pie","Pumpkin","Cherry"],0],
+ ["What spice is common?",["Cinnamon","Chili","Curry","Pepper"],0],
+ ["Which nut is roasted?",["Chestnut","Peanut","Cashew","Pistachio"],0],
+ ["Which fruit is dried for pudding?",["Raisins","Banana","Apple","Pear"],0],
+ ["What drink is mulled?",["Wine","Milk","Juice","Beer"],0],
+ ["What biscuit is festive?",["Gingerbread","Oreo","Digestive","Tim Tam"],0]
+ ]
+},
+{
+ name:"🎅 General Knowledge",
+ questions:[
+ ["Where does Santa live?",["North Pole","South Pole","Iceland","Canada"],0],
+ ["How many reindeer?",["9","8","7","10"],0],
+ ["Who wrote A Christmas Carol?",["Charles Dickens","Shakespeare","Tolkien","Rowling"],0],
+ ["What colour is Rudolph’s nose?",["Red","Blue","Green","Gold"],0],
+ ["Who hates Christmas?",["Grinch","Frosty","Buddy","Elf"],0],
+ ["What day comes after Christmas?",["Boxing Day","New Year","Eve","Monday"],0],
+ ["What do elves make?",["Toys","Food","Shoes","Hats"],0],
+ ["Who is Santa married to?",["Mrs Claus","Miss Snow","Mrs Elf","No one"],0],
+ ["What flies Santa’s sleigh?",["Reindeer","Horses","Elves","Planes"],0],
+ ["What holiday follows Christmas?",["New Year","Easter","Halloween","Thanksgiving"],0]
+ ]
+}
+];
+
+let roundIndex=0,qIndex=0,score=0;
+
+function loadQuestion(){
+ const round=rounds[roundIndex];
+ const q=round.questions[qIndex];
+ document.getElementById("roundTitle").innerText=`${round.name} (Question ${qIndex+1}/10)`;
+ document.getElementById("question").innerText=q[0];
+ document.getElementById("progress").innerText=`Score: ${score}`;
+ const answers=document.getElementById("answers");
+ answers.innerHTML="";
+ q[1].forEach((a,i)=>{
+   const b=document.createElement("button");
+   b.innerText=a;
+   b.onclick=()=>check(i);
+   answers.appendChild(b);
+ });
+}
+
+function check(i){
+ const q=rounds[roundIndex].questions[qIndex];
+ if(i===q[2]) score++;
+ qIndex++;
+ if(qIndex>=10){ roundIndex++; qIndex=0; }
+ if(roundIndex>=rounds.length){
+   document.getElementById("roundCard").classList.add("hidden");
+   document.getElementById("endCard").classList.remove("hidden");
+   document.getElementById("finalScore").innerText=`Final score: ${score} / 50`;
+ } else loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
